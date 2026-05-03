@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: terraform-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: terraform-mcp
+  template:
+    metadata:
+      labels:
+        app: terraform-mcp
+    spec:
+      containers:
+      - name: mcp-server
+        image: hashicorp/terraform-mcp-server:latest
+        args: ["sse", "--port", "8080"]
+        ports:
+        - containerPort: 8080
